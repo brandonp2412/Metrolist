@@ -167,6 +167,7 @@ class InnerTube(
                     writeTimeout(60, TimeUnit.SECONDS)
                     protocols(listOf(okhttp3.Protocol.HTTP_2, okhttp3.Protocol.HTTP_1_1))
                     retryOnConnectionFailure(true)
+                    dns(RecoveringDns())
                     cache(okhttp3.Cache(File(System.getProperty("java.io.tmpdir"), "http_cache"), 50L * 1024L * 1024L))
                     configuredProxy?.let(::proxy)
                     configuredProxyAuth?.let { auth ->
